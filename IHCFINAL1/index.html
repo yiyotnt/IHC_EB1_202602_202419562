@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado en Línea</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ENCABEZADO VERDE CLARO -->
+  <header>
+    <div class="brand">Mercado en Línea</div>
+    <nav class="nav-tabs" aria-label="Secciones principales">
+      <button class="nav-btn active" data-screen="local">Pedidos en local</button>
+      <button class="nav-btn" data-screen="domicilio">Pedidos a domicilio</button>
+      <button class="nav-btn" data-screen="actualizacion">Actualización de productos</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== PANTALLA 1: PEDIDOS EN LOCAL ==================== -->
+    <section id="screen-local" class="screen active">
+      <div class="grid-2">
+        <!-- Búsqueda de productos y disponibles -->
+        <div class="card">
+          <h2>Búsqueda de productos en local</h2>
+          <div class="controls-row">
+            <input type="text" id="local-search" placeholder="Buscar verduras, frutas, lácteos..." class="input-grow" />
+            <select id="local-category">
+              <option value="todos">Todas las categorías</option>
+              <option value="Verduras">Verduras</option>
+              <option value="Frutas">Frutas</option>
+              <option value="Lácteos">Lácteos</option>
+              <option value="Abarrotes">Abarrotes</option>
+            </select>
+          </div>
+          <div id="local-products" class="products-grid"></div>
+        </div>
+
+        <!-- Chat con vendedores -->
+        <div class="card">
+          <h2>Chat con vendedores</h2>
+          <div class="chat-layout">
+            <div class="chat-list" id="vendor-chat-list"></div>
+            <div class="chat-window">
+              <div>
+                <strong id="vendor-chat-title">Selecciona un chat</strong>
+                <div class="chat-messages" id="vendor-chat-messages"></div>
+              </div>
+              <form class="chat-input-row" id="vendor-chat-form">
+                <input type="text" id="vendor-chat-input" placeholder="Escribe un mensaje..." required />
+                <button type="submit" class="btn-primary">Enviar</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección búsqueda de ofertas -->
+      <div class="card">
+        <h2>Búsqueda de ofertas</h2>
+        <div class="controls-row">
+          <input type="text" id="offers-search" placeholder="Buscar producto en oferta..." class="input-grow" />
+          <select id="offers-category">
+            <option value="todos">Todas las categorías</option>
+            <option value="Verduras">Verduras</option>
+            <option value="Frutas">Frutas</option>
+            <option value="Lácteos">Lácteos</option>
+          </select>
+        </div>
+        <div id="offers-list" class="products-grid"></div>
+        <div id="offer-toast" class="toast"></div>
+      </div>
+
+      <!-- Cómo realizar un pedido por domicilio -->
+      <div class="card">
+        <h2>Cómo realizar un pedido por domicilio</h2>
+        <div class="steps-list">
+          <div class="step-item">
+            <h3>Elige tus productos</h3>
+            <p>Ve a <strong>Pedidos a domicilio</strong>, busca lo que necesitas y verifica su disponibilidad para envío.</p>
+          </div>
+          <div class="step-item">
+            <h3>Confirma tu dirección</h3>
+            <p>Ingresa tu ubicación exacta, referencia de entrega y método de pago antes de enviar la orden.</p>
+          </div>
+          <div class="step-item">
+            <h3>Sigue el repartidor</h3>
+            <p>Revisa el estado en vivo (en camino, entregado o dificultad) y chatea con el repartidor si surge algo.</p>
+          </div>
+          <div class="step-item">
+            <h3>Recibe o reporta</h3>
+            <p>Confirma la recepción o envía un reporte con foto/video si el producto presentó alguna falla.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: PEDIDOS A DOMICILIO ==================== -->
+    <section id="screen-domicilio" class="screen">
+      <div class="card">
+        <h2>Productos disponibles para envío a domicilio</h2>
+        <div class="controls-row">
+          <input type="text" id="delivery-search" placeholder="Buscar productos disponibles a domicilio..." class="input-grow" />
+          <select id="delivery-category">
+            <option value="todos">Todas las categorías</option>
+            <option value="Verduras">Verduras</option>
+            <option value="Frutas">Frutas</option>
+            <option value="Lácteos">Lácteos</option>
+            <option value="Abarrotes">Abarrotes</option>
+          </select>
+        </div>
+        <div id="delivery-products" class="products-grid"></div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Tutorial de cómo realizar un pedido correctamente -->
+        <div class="card">
+          <h2>Tutorial: Cómo realizar un pedido correctamente</h2>
+          <ol class="tutorial-list">
+            <li><strong>Filtra por envío a domicilio:</strong> asegúrate de que el producto tenga habilitado el reparto a tu zona.</li>
+            <li><strong>Revisa peso, frescura y vencimiento:</strong> consulta con el vendedor o repartidor si necesitas alguna especificación.</li>
+            <li><strong>Proporciona datos claros:</strong> indica número de departamento/casa, teléfono activo y horarios disponibles.</li>
+            <li><strong>Verifica al recibir:</strong> revisa el estado de los productos frente al repartidor y guarda evidencia si hay algún problema.</li>
+          </ol>
+        </div>
+
+        <!-- Estado de tu pedido -->
+        <div class="card">
+          <h2>Estado de tu pedido</h2>
+          <div class="status-box">
+            <div>
+              <strong>Pedido #PED-4082</strong>
+              <div class="vendor-name">Repartidor: Carlos Mendoza · Entrega estimada: 25 min</div>
+            </div>
+            <span id="order-status-badge" class="status-pill status-camino">En camino</span>
+          </div>
+          <div class="controls-row no-margin">
+            <button class="btn-outline" onclick="setOrderStatus('camino')">En camino</button>
+            <button class="btn-outline" onclick="setOrderStatus('entregado')">Ya entregado</button>
+            <button class="btn-outline" onclick="setOrderStatus('dificultad')">Dificultad para entregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chat con el repartidor -->
+        <div class="card">
+          <h2>Chat con el repartidor</h2>
+          <div class="chat-window courier-window">
+            <div>
+              <strong>Carlos Mendoza (Repartidor - Moto #14)</strong>
+              <div class="chat-messages" id="courier-chat-messages">
+                <div class="msg them">¡Hola! Ya recogí tu pedido en el local y voy en camino hacia tu dirección.</div>
+                <div class="msg me">¡Perfecto! Gracias, me avisas cuando estés llegando por favor.</div>
+              </div>
+            </div>
+            <form class="chat-input-row" id="courier-chat-form">
+              <input type="text" id="courier-chat-input" placeholder="Escribe al repartidor..." required />
+              <button type="submit" class="btn-primary">Enviar</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Sección reporte -->
+        <div class="card">
+          <h2>Reporte de producto o falla</h2>
+          <form id="report-form" class="report-form">
+            <input type="text" id="report-product" placeholder="Nombre del producto (ej. Tomate bola 1kg)" required />
+            <input type="text" id="report-vendor" placeholder="Nombre del vendedor (ej. Huerta Don Luis)" required />
+            <div>
+              <label for="report-media" class="file-label">Adjuntar foto o video de la falla:</label>
+              <input type="file" id="report-media" accept="image/*,video/*" required />
+            </div>
+            <textarea id="report-desc" rows="2" placeholder="Describe la falla o incidencia (producto golpeado, incompleto, mal estado...)"></textarea>
+            <button type="submit" class="btn-primary">Enviar notificación de reporte</button>
+          </form>
+          <div id="report-feedback" class="toast"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: ACTUALIZACIÓN DE PRODUCTOS ==================== -->
+    <section id="screen-actualizacion" class="screen">
+      <div class="card">
+        <div class="card-header-flex">
+          <h2 class="no-margin">Panel exclusivo para vendedores — Actualización de productos</h2>
+          <span class="badge">Acceso Vendedor Verificado</span>
+        </div>
+
+        <div class="grid-2 no-margin">
+          <!-- Pedidos realizados -->
+          <div>
+            <h3>Pedidos realizados (activos)</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Cliente</th>
+                  <th>Detalle</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#PED-4082</td>
+                  <td>María Quispe</td>
+                  <td>2kg Papa, 1L Leche</td>
+                  <td><span class="badge">En preparación</span></td>
+                </tr>
+                <tr>
+                  <td>#PED-4085</td>
+                  <td>Jorge Paredes</td>
+                  <td>3kg Naranja, 1kg Tomate</td>
+                  <td><span class="badge">Listo para envío</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Historial de pedidos -->
+          <div>
+            <h3>Historial de pedidos</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Fecha</th>
+                  <th>Total</th>
+                  <th>Resultado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#PED-4019</td>
+                  <td>11/12/2026</td>
+                  <td>S/ 48.50</td>
+                  <td>Entregado</td>
+                </tr>
+                <tr>
+                  <td>#PED-4004</td>
+                  <td>10/12/2026</td>
+                  <td>S/ 32.00</td>
+                  <td>Entregado</td>
+                </tr>
+                <tr>
+                  <td>#PED-3988</td>
+                  <td>09/12/2026</td>
+                  <td>S/ 19.90</td>
+                  <td>Incidencia resuelta</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Productos en stock y reposición -->
+      <div class="card">
+        <h2>Productos en stock y control de reposición</h2>
+        <p class="helper-text">
+          Lleva el conteo de tus unidades y repon las que tengan stock bajo.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Stock actual</th>
+              <th>Estado de reposición</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="stock-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Comunicación con clientes -->
+      <div class="card">
+        <h2>Comunicación con clientes</h2>
+        <div class="chat-layout">
+          <div class="chat-list" id="client-chat-list"></div>
+          <div class="chat-window">
+            <div>
+              <strong id="client-chat-title">Selecciona un cliente</strong>
+              <div class="chat-messages" id="client-chat-messages"></div>
+            </div>
+            <form class="chat-input-row" id="client-chat-form">
+              <input type="text" id="client-chat-input" placeholder="Responder al cliente..." required />
+              <button type="submit" class="btn-primary">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const screens = document.querySelectorAll(".screen");
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const targetId = "screen-" + btn.dataset.screen;
+        screens.forEach((sec) => sec.classList.toggle("active", sec.id === targetId));
+      });
+    });
+
+    const products = [
+      { id: 1, name: "Tomate Bola (1 kg)", category: "Verduras", price: 4.50, offerPrice: 3.20, vendor: "Huerta Don Luis", delivery: true, offer: true },
+      { id: 2, name: "Espinaca Fresca (Atado)", category: "Verduras", price: 2.50, offerPrice: null, vendor: "Verdes del Valle", delivery: true, offer: false },
+      { id: 3, name: "Palta Fuerte (1 kg)", category: "Frutas", price: 8.90, offerPrice: 6.50, vendor: "Frutas El Sol", delivery: true, offer: true },
+      { id: 4, name: "Leche Fresca (1 L)", category: "Lácteos", price: 5.20, offerPrice: 4.40, vendor: "Lácteos Andinos", delivery: false, offer: true },
+      { id: 5, name: "Arroz Superior (5 kg)", category: "Abarrotes", price: 21.00, offerPrice: null, vendor: "Despensa Central", delivery: true, offer: false },
+      { id: 6, name: "Zanahoria (1 kg)", category: "Verduras", price: 3.00, offerPrice: null, vendor: "Huerta Don Luis", delivery: false, offer: false }
+    ];
+
+    const notifiedOffers = new Set();
+
+    function renderLocalProducts() {
+      const q = document.getElementById("local-search").value.toLowerCase();
+      const cat = document.getElementById("local-category").value;
+      const filtered = products.filter((p) =>
+        p.name.toLowerCase().includes(q) && (cat === "todos" || p.category === cat)
+      );
+      document.getElementById("local-products").innerHTML = filtered.map((p) => `
+        <div class="product-card">
+          <div>
+            <span class="badge">${p.category}</span>
+            <h3 class="product-title">${p.name}</h3>
+            <div class="vendor-name">Vendedor: ${p.vendor}</div>
+          </div>
+          <div class="price">S/ ${p.price.toFixed(2)}</div>
+        </div>
+      `).join("") || "<p>No se encontraron productos.</p>";
+    }
+
+    function renderDeliveryProducts() {
+      const q = document.getElementById("delivery-search").value.toLowerCase();
+      const cat = document.getElementById("delivery-category").value;
+      const filtered = products.filter((p) =>
+        p.delivery && p.name.toLowerCase().includes(q) && (cat === "todos" || p.category === cat)
+      );
+      document.getElementById("delivery-products").innerHTML = filtered.map((p) => `
+        <div class="product-card">
+          <div>
+            <span class="badge">Envío disponible</span>
+            <h3 class="product-title">${p.name}</h3>
+            <div class="vendor-name">Vendedor: ${p.vendor}</div>
+          </div>
+          <div class="price">S/ ${p.price.toFixed(2)}</div>
+        </div>
+      `).join("") || "<p>No hay productos disponibles con ese filtro.</p>";
+    }
+
+    function renderOffers() {
+      const q = document.getElementById("offers-search").value.toLowerCase();
+      const cat = document.getElementById("offers-category").value;
+      const filtered = products.filter((p) =>
+        p.name.toLowerCase().includes(q) && (cat === "todos" || p.category === cat)
+      );
+      document.getElementById("offers-list").innerHTML = filtered.map((p) => {
+        const isNotified = notifiedOffers.has(p.id);
+        return `
+          <div class="product-card">
+            <div>
+              <span class="badge ${p.offer ? "oferta" : ""}">${p.offer ? "En oferta" : "Precio regular"}</span>
+              <h3 class="product-title">${p.name}</h3>
+              <div class="vendor-name">${p.vendor}</div>
+            </div>
+            <div>
+              <div class="price">
+                S/ ${(p.offerPrice ?? p.price).toFixed(2)}
+                ${p.offerPrice ? `<span class="old-price">S/ ${p.price.toFixed(2)}</span>` : ""}
+              </div>
+              <button
+                class="btn-alert btn-full ${isNotified ? "subscribed" : ""}"
+                onclick="toggleOfferAlert(${p.id}, '${p.name.replace(/'/g, "\\'")}')"
+              >
+                ${isNotified ? "Alerta activada ✓" : "Notificar mejor oferta"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("") || "<p>No se encontraron productos.</p>";
+    }
+
+    function toggleOfferAlert(id, name) {
+      const toast = document.getElementById("offer-toast");
+      if (notifiedOffers.has(id)) {
+        notifiedOffers.delete(id);
+        toast.textContent = `Se desactivó la notificación de mejor oferta para "${name}".`;
+      } else {
+        notifiedOffers.add(id);
+        toast.textContent = `Te notificaremos si aparece una mejor oferta para "${name}".`;
+      }
+      renderOffers();
+    }
+
+    document.getElementById("local-search").addEventListener("input", renderLocalProducts);
+    document.getElementById("local-category").addEventListener("change", renderLocalProducts);
+    document.getElementById("delivery-search").addEventListener("input", renderDeliveryProducts);
+    document.getElementById("delivery-category").addEventListener("change", renderDeliveryProducts);
+    document.getElementById("offers-search").addEventListener("input", renderOffers);
+    document.getElementById("offers-category").addEventListener("change", renderOffers);
+
+    const vendorChats = [
+      { id: "v1", name: "Don Luis", initials: "DL", messages: [
+        { from: "them", text: "¡Hola! Hoy llegaron tomates y zanahorias recién cosechados." },
+        { from: "me", text: "¿Tienes 2 kilos disponibles para recoger hoy en el local?" },
+        { from: "them", text: "¡Sí! Te los aparto en el puesto 12." }
+      ]},
+      { id: "v2", name: "Frutas El Sol", initials: "FS", messages: [
+        { from: "them", text: "Buenas tardes, las paltas fuertes están en su punto ideal." }
+      ]},
+      { id: "v3", name: "Lácteos Andinos", initials: "LA", messages: [
+        { from: "them", text: "¡Hola! Leche fresca del día disponible en local." }
+      ]}
+    ];
+    let activeVendorId = vendorChats[0].id;
+
+    function renderVendorChats() {
+      document.getElementById("vendor-chat-list").innerHTML = vendorChats.map((c) => `
+        <button type="button" class="chat-icon-btn ${c.id === activeVendorId ? "active" : ""}" onclick="selectVendorChat('${c.id}')">
+          <div class="avatar">${c.initials}</div>
+          <span class="chat-name">${c.name}</span>
+        </button>
+      `).join("");
+      const current = vendorChats.find((c) => c.id === activeVendorId);
+      document.getElementById("vendor-chat-title").textContent = `Chat con ${current.name}`;
+      document.getElementById("vendor-chat-messages").innerHTML = current.messages
+        .map((m) => `<div class="msg ${m.from}">${m.text}</div>`).join("");
+    }
+
+    function selectVendorChat(id) { activeVendorId = id; renderVendorChats(); }
+
+    document.getElementById("vendor-chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("vendor-chat-input");
+      vendorChats.find((c) => c.id === activeVendorId).messages.push({ from: "me", text: input.value.trim() });
+      input.value = "";
+      renderVendorChats();
+    });
+
+    function setOrderStatus(status) {
+      const badge = document.getElementById("order-status-badge");
+      badge.className = "status-pill";
+      if (status === "camino") { badge.classList.add("status-camino"); badge.textContent = "En camino"; }
+      else if (status === "entregado") { badge.classList.add("status-entregado"); badge.textContent = "Ya entregado"; }
+      else { badge.classList.add("status-dificultad"); badge.textContent = "Dificultad para entregar"; }
+    }
+
+    document.getElementById("courier-chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("courier-chat-input");
+      const box = document.getElementById("courier-chat-messages");
+      const div = document.createElement("div");
+      div.className = "msg me";
+      div.textContent = input.value.trim();
+      box.appendChild(div);
+      input.value = "";
+      box.scrollTop = box.scrollHeight;
+    });
+
+    document.getElementById("report-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const prod = document.getElementById("report-product").value.trim();
+      const vend = document.getElementById("report-vendor").value.trim();
+      const fileInput = document.getElementById("report-media");
+      const fileName = fileInput.files[0] ? fileInput.files[0].name : "archivo adjunto";
+      document.getElementById("report-feedback").textContent =
+        `Reporte enviado para "${prod}" (Vendedor: ${vend}) con evidencia "${fileName}".`;
+      e.target.reset();
+    });
+
+    const stockItems = [
+      { id: 1, name: "Tomate Bola (1 kg)", stock: 4 },
+      { id: 2, name: "Espinaca Fresca (Atado)", stock: 18 },
+      { id: 3, name: "Palta Fuerte (1 kg)", stock: 3 },
+      { id: 4, name: "Arroz Superior (5 kg)", stock: 12 }
+    ];
+
+    function renderStock() {
+      document.getElementById("stock-table-body").innerHTML = stockItems.map((item) => {
+        const low = item.stock <= 5;
+        return `
+          <tr>
+            <td><strong>${item.name}</strong></td>
+            <td>${item.stock} unid.</td>
+            <td><span class="badge ${low ? "oferta" : ""}">${low ? "Reponer pronto" : "Stock suficiente"}</span></td>
+            <td><button class="btn-primary" onclick="restockItem(${item.id})">+10 unid.</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function restockItem(id) {
+      stockItems.find((i) => i.id === id).stock += 10;
+      renderStock();
+    }
+
+    const clientChats = [
+      { id: "c1", name: "María Quispe", initials: "MQ", messages: [
+        { from: "them", text: "¿La papa del pedido #PED-4082 viene lavada?" },
+        { from: "me", text: "¡Hola María! Sí, viene limpia y seleccionada." }
+      ]},
+      { id: "c2", name: "Jorge Paredes", initials: "JP", messages: [
+        { from: "them", text: "¿A qué hora sale el envío de las naranjas?" }
+      ]}
+    ];
+    let activeClientId = clientChats[0].id;
+
+    function renderClientChats() {
+      document.getElementById("client-chat-list").innerHTML = clientChats.map((c) => `
+        <button type="button" class="chat-icon-btn ${c.id === activeClientId ? "active" : ""}" onclick="selectClientChat('${c.id}')">
+          <div class="avatar">${c.initials}</div>
+          <span class="chat-name">${c.name}</span>
+        </button>
+      `).join("");
+      const current = clientChats.find((c) => c.id === activeClientId);
+      document.getElementById("client-chat-title").textContent = `Cliente: ${current.name}`;
+      document.getElementById("client-chat-messages").innerHTML = current.messages
+        .map((m) => `<div class="msg ${m.from}">${m.text}</div>`).join("");
+    }
+
+    function selectClientChat(id) { activeClientId = id; renderClientChats(); }
+
+    document.getElementById("client-chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("client-chat-input");
+      clientChats.find((c) => c.id === activeClientId).messages.push({ from: "me", text: input.value.trim() });
+      input.value = "";
+      renderClientChats();
+    });
+
+    renderLocalProducts();
+    renderDeliveryProducts();
+    renderOffers();
+    renderVendorChats();
+    renderStock();
+    renderClientChats();
+  </script>
+</body>
+</html>
